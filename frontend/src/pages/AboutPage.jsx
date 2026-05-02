@@ -70,7 +70,7 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline */}
-      <section className="py-20 md:py-28 bg-[#051322] text-white">
+      <section className="py-20 md:py-28 bg-[#F8FAFC] text-[#0A2540]">
         <div className="container mx-auto px-6 md:px-10">
           <div className="max-w-2xl mb-14">
             <div className="flex items-center gap-3 mb-5">
@@ -79,12 +79,12 @@ export default function AboutPage() {
                 Our Journey
               </span>
             </div>
-            <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl">
+            <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#0A2540]">
               13 years. Built, brick by brick.
             </h2>
           </div>
           <div className="relative">
-            <div className="absolute left-2 md:left-1/2 top-0 bottom-0 w-px bg-white/15" />
+            <div className="absolute left-2 md:left-1/2 top-0 bottom-0 w-px bg-[#0A2540]/15" />
             <div className="space-y-10">
               {MILESTONES.map((m, i) => (
                 <motion.div
@@ -102,15 +102,15 @@ export default function AboutPage() {
                     <div className="font-display font-black text-4xl md:text-5xl text-[#FF6B1A]">
                       {m.year}
                     </div>
-                    <h3 className="mt-2 font-display font-bold text-xl text-white">
+                    <h3 className="mt-2 font-display font-bold text-xl text-[#0A2540]">
                       {m.title}
                     </h3>
-                    <p className="mt-2 text-sm text-white/60 leading-relaxed">
+                    <p className="mt-2 text-sm text-[#0A2540]/65 leading-relaxed">
                       {m.body}
                     </p>
                   </div>
                   <div className="hidden md:block" />
-                  <div className="absolute left-0 md:left-1/2 top-1 md:-translate-x-1/2 h-4 w-4 bg-[#FF6B1A] border-4 border-[#051322]" />
+                  <div className="absolute left-0 md:left-1/2 top-1 md:-translate-x-1/2 h-4 w-4 bg-[#FF6B1A] border-4 border-[#F8FAFC]" />
                 </motion.div>
               ))}
             </div>

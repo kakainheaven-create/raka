@@ -1,15 +1,13 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Phone, Play } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Phone, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SITE, TEL_LINK, STATS } from "@/lib/site-data";
+import { SITE, STATS } from "@/lib/site-data";
 
 const HERO_BG =
   "https://images.unsplash.com/photo-1702228194672-146175b6a243?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxoaWdod2F5JTIwY29uc3RydWN0aW9uJTIwc3Vuc2V0fGVufDB8fHx8MTc3NzY5Mjk4Nnww&ixlib=rb-4.1.0&q=85";
 
 export default function Hero() {
-  const scrollTo = (id) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-
   return (
     <section
       id="home"
@@ -67,9 +65,9 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="mt-8 max-w-2xl text-base md:text-lg text-white/70 leading-relaxed"
         >
-          {SITE.subTagline}. An engineer-led construction firm from Chhindwara,
-          executing government & private infrastructure with uncompromising
-          quality.
+          Expert in CC Roads, Highways & Real Estate Development. An
+          engineer-led construction firm from Chhindwara, executing government
+          & private infrastructure with uncompromising quality.
         </motion.p>
 
         <motion.div
@@ -78,31 +76,33 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.45 }}
           className="mt-10 flex flex-wrap items-center gap-4"
         >
-          <Button
-            data-testid="hero-get-quote-btn"
-            onClick={() => scrollTo("contact")}
-            className="group rounded-none bg-[#FF6B1A] hover:bg-[#e95e12] text-white font-semibold h-12 md:h-14 px-7 text-sm md:text-base"
-          >
-            Get Quote
-            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Button>
-          <Button
-            data-testid="hero-view-projects-btn"
-            onClick={() => scrollTo("projects")}
-            variant="outline"
-            className="rounded-none bg-transparent border-white/30 text-white hover:bg-white hover:text-[#0A2540] h-12 md:h-14 px-7 text-sm md:text-base font-semibold"
-          >
-            <Play className="mr-2 h-4 w-4" />
-            View Projects
-          </Button>
-          <a
-            href={TEL_LINK}
-            data-testid="hero-call-now-btn"
+          <Link to="/quotation">
+            <Button
+              data-testid="hero-get-quote-btn"
+              className="group rounded-none bg-[#FF6B1A] hover:bg-[#e95e12] text-white font-semibold h-12 md:h-14 px-7 text-sm md:text-base"
+            >
+              Get Quote
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </Link>
+          <Link to="/career">
+            <Button
+              data-testid="hero-hire-us-btn"
+              variant="outline"
+              className="rounded-none bg-transparent border-white/30 text-white hover:bg-white hover:text-[#0A2540] h-12 md:h-14 px-7 text-sm md:text-base font-semibold"
+            >
+              <Briefcase className="mr-2 h-4 w-4" />
+              Hire Us
+            </Button>
+          </Link>
+          <Link
+            to="/contact"
+            data-testid="hero-contact-now-btn"
             className="inline-flex items-center gap-2 h-12 md:h-14 px-2 text-white/85 hover:text-[#FF6B1A] text-sm md:text-base font-semibold"
           >
             <Phone className="h-4 w-4" />
-            Call Now · {SITE.phone}
-          </a>
+            Contact Now · {SITE.phone}
+          </Link>
         </motion.div>
       </div>
 

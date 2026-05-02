@@ -182,7 +182,7 @@ export default function RealEstatePage() {
       </section>
 
       {/* Construction packages */}
-      <section className="py-20 md:py-28 bg-[#051322] text-white">
+      <section className="py-20 md:py-28 bg-[#F8FAFC] text-[#0A2540]">
         <div className="container mx-auto px-6 md:px-10">
           <div className="max-w-2xl mb-12">
             <div className="flex items-center gap-3 mb-5">
@@ -191,7 +191,7 @@ export default function RealEstatePage() {
                 House Construction Packages
               </span>
             </div>
-            <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl">
+            <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-[#0A2540]">
               Build your home. Three clear tiers.
             </h2>
           </div>
@@ -200,10 +200,10 @@ export default function RealEstatePage() {
               <div
                 key={pkg.name}
                 data-testid={`package-${pkg.name.toLowerCase()}`}
-                className={`relative p-8 md:p-10 border ${
+                className={`relative p-8 md:p-10 border transition-all ${
                   pkg.highlight
-                    ? "border-[#FF6B1A] bg-[#0A2540]"
-                    : "border-white/10 bg-[#081b30]"
+                    ? "border-[#FF6B1A] bg-white shadow-2xl"
+                    : "border-black/10 bg-white hover:border-[#FF6B1A]/50"
                 }`}
               >
                 {pkg.highlight && (
@@ -212,13 +212,13 @@ export default function RealEstatePage() {
                   </div>
                 )}
                 <Home className="h-6 w-6 text-[#FF6B1A]" />
-                <h3 className="mt-4 font-display font-bold text-2xl">{pkg.name}</h3>
-                <div className="text-[11px] uppercase tracking-[0.22em] text-white/50 mt-1 font-semibold">
+                <h3 className="mt-4 font-display font-bold text-2xl text-[#0A2540]">{pkg.name}</h3>
+                <div className="text-[11px] uppercase tracking-[0.22em] text-[#0A2540]/55 mt-1 font-semibold">
                   {pkg.tag}
                 </div>
                 <ul className="mt-6 space-y-2.5">
                   {pkg.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-white/80">
+                    <li key={f} className="flex items-start gap-2 text-sm text-[#0A2540]/80">
                       <CheckCircle2 className="h-4 w-4 text-[#FF6B1A] mt-0.5 shrink-0" />
                       {f}
                     </li>

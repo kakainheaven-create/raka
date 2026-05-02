@@ -217,8 +217,8 @@ export const PROJECT_TYPES = [
 ];
 
 export const STATS = [
-  { value: "50+", label: "Projects Delivered" },
-  { value: "12+", label: "Years of Experience" },
-  { value: "4", label: "States Served" },
+  { value: "50+", label: "Projects Completed" },
+  { value: "12+", label: "Years Experience" },
+  { value: "8+", label: "Cities Covered" },
   { value: "100%", label: "On-time Handovers" },
 ];

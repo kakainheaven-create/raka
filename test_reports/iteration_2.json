@@ -1,0 +1,51 @@
+{
+  "summary": "Iteration 2 testing of expanded Shivay Construction site (4 new backend endpoints + 13 new pages + new navbar). Backend 17/17 pytest PASS. Frontend: all 21 routes load 200, career form/auto-reply/role-prefill works, blog filter posts present, mobile menu + policies collapse work, policies dropdown navigates, 404 page present, hero heading correctly updated. ONE HIGH-priority UI bug: Navbar bg uses invalid Tailwind class 'bg-white/92' which doesn't generate CSS, so on non-home pages with dark hero (privacy-policy, machinery-rental, real-estate, all 8 policies, quotation, etc) the navbar background is transparent and nav links (dark text) become near-invisible against the dark hero. Confirmed via computed styles + screenshots.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/leads (and the other 4 POSTs)", "issue": "Returns 200 instead of 201 Created; minor REST convention deviation already noted in iter 1."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Navbar (src/components/site/Navbar.jsx line 62)",
+        "issue": "className uses `bg-white/92` — invalid Tailwind step (only /80,/90,/95 etc are default). Tailwind generates no CSS for this token, so navbar's solid background never applies. Computed backgroundColor on /privacy-policy and /machinery-rental = rgba(0,0,0,0). Nav links (text-[#0A2540]/85) become invisible on top of dark hero pages. Affects every non-home page that has a dark hero (all 8 policy pages, quotation, machinery-rental, real-estate, blog, career, etc). Fix: change `bg-white/92` → `bg-white/95` or `bg-white/[0.92]`.",
+        "selector": "[data-testid='main-navbar']",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "All non-home dark-hero pages",
+        "issues": [
+          "Navbar SHIVAY logo and nav links invisible / extremely low contrast (root cause = bg-white/92 invalid class — see ui_bug above)."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix Navbar.jsx line 62: replace `bg-white/92` with `bg-white/95` (or `bg-white/[0.92]` for exact 92%). This single change fixes contrast on all 13 non-home pages.",
+    "(Optional) Return HTTP 201 from the 5 POST endpoints to follow REST convention."
+  ],
+  "critical_code_review_comments": [
+    "Navbar.jsx uses `bg-white/92` — invalid default Tailwind class; either add `92` to opacity scale or use bracket arbitrary value `bg-white/[0.92]`.",
+    "server.py: POST endpoints return 200 instead of 201 (minor REST gap).",
+    "ROLE_AUTO_REPLY map keys are exact strings; if Select labels are ever changed, auto-reply will silently break — consider keying off job id."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (expanded from 5 to 17 tests covering all 5 resources)"
+  ],
+  "success_rate": {"backend": "100% (17/17)", "frontend": "95% — all functionality works; 1 contrast bug on non-home navbar"},
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "TEST_-prefixed records inserted via API: 1 lead, 1 career (also 1 from UI submit), 1 rental, 1 real-estate, 1 quotation.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests at /app/backend/tests/backend_test.py cover root + 5 resources (POST valid, POST missing-required → 422, GET no-_id desc-sort). Frontend verified: 21 routes return 200; hero heading 'Building Roads. Building Trust.' present (split by <br/>); all 9 desktop nav links + Policies dropdown (8 items) + Contact + Get Quote present; mobile hamburger + mobile-policies-toggle work; Career has 5 jobs and apply-btn-site-engineer prefills role + auto-reply panel updates; career-submit posts /api/careers and shows toast + clears form; Blog has 6 posts + 5 filters (All + Construction Tips + Road Projects + Real Estate Advice + Machinery Guide); Machinery 4 cards; 404 page shows on /unknown-route. Only outstanding bug is the navbar bg-white/92 Tailwind class issue. Run pytest with: REACT_APP_BACKEND_URL=$(grep REACT_APP_BACKEND_URL /app/frontend/.env | cut -d= -f2) python -m pytest /app/backend/tests/backend_test.py -v",
+  "rca of the issue": "Tailwind JIT generates CSS only for whitelisted opacity steps (default 0,5,10,...,90,95,100). `bg-white/92` is not a default step and not written as arbitrary value `bg-white/[0.92]`, so Tailwind silently emits no rule. The class lands on the DOM (still in className) but computed backgroundColor stays transparent (rgba(0,0,0,0)). Result: on every non-home page with a dark hero behind the fixed navbar, the dark-blue 85%-opacity nav links blend into the hero and become near-invisible. Fix: change to `bg-white/95` (default step) or `bg-white/[0.92]` (arbitrary)."
+}

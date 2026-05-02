@@ -1,5 +1,21 @@
+import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin } from "lucide-react";
-import { SITE, NAV_LINKS, SERVICES, TEL_LINK } from "@/lib/site-data";
+import { SITE, SERVICES, TEL_LINK } from "@/lib/site-data";
+
+const COMPANY_LINKS = [
+  { label: "About Us", to: "/about" },
+  { label: "Services", to: "/services" },
+  { label: "Projects", to: "/projects" },
+  { label: "Gallery", to: "/gallery" },
+  { label: "Career", to: "/career" },
+  { label: "Contact", to: "/contact" },
+];
+
+const LEGAL_LINKS = [
+  { label: "Privacy Policy", to: "/privacy-policy" },
+  { label: "Terms & Conditions", to: "/terms" },
+  { label: "Refund Policy", to: "/refund-policy" },
+];
 
 export default function Footer() {
   return (
@@ -9,8 +25,8 @@ export default function Footer() {
     >
       <div className="container mx-auto px-6 md:px-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5">
+          <div className="md:col-span-4">
+            <Link to="/" className="flex items-center gap-2.5">
               <div className="h-10 w-10 flex items-center justify-center bg-[#FF6B1A] text-white font-display font-black text-lg">
                 S
               </div>
@@ -22,11 +38,11 @@ export default function Footer() {
                   CONSTRUCTION
                 </div>
               </div>
-            </div>
+            </Link>
             <p className="mt-6 text-sm leading-relaxed max-w-md">
               Engineer-led construction & infrastructure firm headquartered in
-              Chhindwara, MP. Delivering CC roads, highways, civil work, real
-              estate and machinery rental across India.
+              Chhindwara, MP. CC roads, highways, civil work, real estate and
+              machinery rental across India.
             </p>
             <div className="mt-6 flex items-center gap-3">
               {[Facebook, Instagram, Linkedin].map((Icon, i) => (
@@ -35,7 +51,7 @@ export default function Footer() {
                   href="#"
                   data-testid={`footer-social-${i}`}
                   className="h-10 w-10 flex items-center justify-center border border-white/15 hover:bg-[#FF6B1A] hover:border-[#FF6B1A] transition-colors"
-                  aria-label="Social link"
+                  aria-label="Social"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -45,36 +61,52 @@ export default function Footer() {
 
           <div className="md:col-span-2">
             <h4 className="font-display font-bold text-white uppercase text-xs tracking-[0.22em]">
-              Navigate
+              Company
             </h4>
             <ul className="mt-5 space-y-3 text-sm">
-              {NAV_LINKS.map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
-                    data-testid={`footer-nav-${l.label.toLowerCase()}`}
+              {COMPANY_LINKS.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    data-testid={`footer-company-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
                     className="hover:text-[#FF6B1A] transition-colors"
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <h4 className="font-display font-bold text-white uppercase text-xs tracking-[0.22em]">
               Services
             </h4>
             <ul className="mt-5 space-y-3 text-sm">
               {SERVICES.map((s) => (
                 <li key={s.id}>
-                  <a
-                    href="#services"
+                  <Link
+                    to="/services"
                     className="hover:text-[#FF6B1A] transition-colors"
                   >
                     {s.title}
-                  </a>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <h4 className="mt-8 font-display font-bold text-white uppercase text-xs tracking-[0.22em]">
+              Legal
+            </h4>
+            <ul className="mt-4 space-y-3 text-sm">
+              {LEGAL_LINKS.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    data-testid={`footer-legal-${l.label.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")}`}
+                    className="hover:text-[#FF6B1A] transition-colors"
+                  >
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>

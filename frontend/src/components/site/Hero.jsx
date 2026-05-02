@@ -56,9 +56,9 @@ export default function Hero() {
           data-testid="hero-heading"
           className="font-display font-black tracking-tight text-4xl sm:text-5xl lg:text-7xl xl:text-8xl leading-[0.95] max-w-5xl"
         >
-          Building Strong Roads,
+          Building Roads.
           <br />
-          <span className="text-[#FF6B1A]">Strong Futures.</span>
+          <span className="text-[#FF6B1A]">Building Trust.</span>
         </motion.h1>
 
         <motion.p

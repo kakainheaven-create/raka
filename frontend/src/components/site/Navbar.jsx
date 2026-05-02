@@ -59,7 +59,7 @@ export default function Navbar() {
       data-testid="main-navbar"
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         solid
-          ? "backdrop-blur-xl bg-white/92 border-b border-black/5 shadow-sm"
+          ? "backdrop-blur-xl bg-white/95 border-b border-black/5 shadow-sm"
           : "bg-transparent"
       }`}
     >

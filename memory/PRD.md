@@ -1,51 +1,63 @@
 # Shivay Construction — PRD
 
 ## Problem Statement
-Premium corporate website for Shivay Construction (Chhindwara, MP, India).
-Owner: Er. Rakesh Choure, +91 8878887207, rakeshchour701@gmail.com.
-Domain: CC Roads, Highway, Civil, Real Estate, Machinery Rental, Subcontracting.
-Style: L&T / NCC / IRB — premium dark+light hybrid, navy + orange + white palette,
-glassmorphism, bold corporate typography, mobile-first.
+Premium corporate website for Shivay Construction (Chhindwara, MP). Owner: Er. Rakesh Choure, +91 8878887207, rakeshchour701@gmail.com. Verticals: CC Roads, Highway, Civil, Real Estate, Machinery Rental, Subcontracting. Style: L&T / NCC / IRB.
 
-## User Choices (locked)
-- Lead submissions: Save to MongoDB + send email via Resend + WhatsApp redirect button
-- AI Lead System: Simple acknowledgment toast (no AI)
-- Gallery: Unsplash stock construction images
-- No admin panel (leads fetched via GET /api/leads)
+## User Choices
+- Lead submissions: MongoDB + Resend email (key needs user) + WhatsApp redirect
+- No LLM / AI — rule-based career auto-reply
+- Unsplash stock images
+- No admin panel — leads via GET endpoints
 - Palette: Navy #0A2540 + Orange #FF6B1A + White #F8FAFC
 - Typography: Outfit (display) + Manrope (body)
+- Resume upload via Drive/Dropbox link
 
 ## Architecture
-- Backend: FastAPI + MongoDB (Motor) + Resend SDK (async)
-- Frontend: React 19 + Tailwind + shadcn/ui + framer-motion + lucide-react
-- Single-page marketing site at /
+- Backend: FastAPI + MongoDB (Motor) + Resend SDK
+- Frontend: React 19 + Tailwind + shadcn/ui + framer-motion + react-router
+- 21 routes with shared Layout wrapper
 
-## Implemented (2026-02-01)
-- Backend endpoints:
-  - GET  /api/            — health
-  - POST /api/leads       — save lead, send email via Resend (if RESEND_API_KEY set)
-  - GET  /api/leads       — list leads (desc)
-- Frontend sections (all with data-testids):
-  - Sticky glass navbar (scrolled/transparent states, mobile hamburger)
-  - Hero (dark, highway bg, H1 "Building Strong Roads, Strong Futures", 3 CTAs, stats strip)
-  - About (split layout, engineer-led, 4 highlights, owner card)
-  - Services (dark bento grid: 5 categories with sub-services + images)
-  - Projects (3 cards: Nanded/Goa completed, Nagpur ongoing)
-  - Why Choose Us (dark 6-grid with lucide icons)
-  - Testimonials (3 reviews, 5-star ratings)
-  - Gallery (asymmetric 8-image grid with Unsplash)
-  - Contact (split: info + Google map embed + lead form with Submit + WhatsApp)
-  - Footer (4-column with socials, nav, services, contact)
-  - Floating WhatsApp + Call buttons (WhatsApp has pulse)
-- SEO meta tags in public/index.html
+## Implemented (2026-02-01 to 2026-02-02)
+### Backend (5 resources, POST + GET each)
+- /api/ (health)
+- /api/leads
+- /api/careers
+- /api/rental-inquiries
+- /api/real-estate-inquiries
+- /api/quotations
+
+### Frontend Routes (21)
+- /  Home (hero "Building Roads. Building Trust.", about, services bento, projects, why-us, testimonials, gallery, contact)
+- /about  AboutPage (mission/vision/values, 5-milestone timeline, leadership, stats)
+- /services  ServicesPage (5 detailed services)
+- /projects  ProjectsPage (summary strip + detailed cards)
+- /gallery  GalleryPage
+- /machinery-rental  4 machines + rental inquiry form
+- /real-estate  3 properties + 3 construction packages + inquiry form
+- /career  5 job listings + rule-based auto-reply + apply form with resume link
+- /blog  6 sample posts + 4 category filters
+- /quotation  4-step quotation flow + WhatsApp success state
+- /contact  Contact page with form + Google map embed
+- /policies  Policies index (grid of 8)
+- /privacy-policy, /terms, /refund-policy, /rental-policy, /quotation-policy, /service-agreement, /safety-policy, /career-policy  (each via PolicyLayout with numbered sidebar)
+- * → /NotFound (404)
+
+### Components
+- Sticky glassmorphic Navbar with 9 links + Policies dropdown + mobile collapse
+- PageHeader, PolicyLayout (reusable)
+- Floating WhatsApp + Call buttons site-wide
+
+### Testing
+- Iter 1: 5/5 backend + frontend 100% pass
+- Iter 2: 17/17 backend pass; 1 HIGH UI bug (navbar bg-white/92 invalid Tailwind) → FIXED (bg-white/95)
 
 ## Backlog (P1)
-- Add RESEND_API_KEY from user to enable email delivery
-- Replace Unsplash gallery with real project photos
-- Lead CRM dashboard (admin) with filtering/export
+- Add RESEND_API_KEY to enable email notifications
+- Real project photos to replace Unsplash
+- Individual blog post detail pages (`/blog/:slug`)
 
 ## Backlog (P2)
-- Blog / news section
+- Admin dashboard for all 5 resources
 - Hindi language toggle
 - Project detail pages
-- Client logo marquee
+- Full file-upload for resumes (requires object storage)

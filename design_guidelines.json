@@ -1,0 +1,118 @@
+{
+  "project": {
+    "name": "Shivay Construction",
+    "domain": "Construction, Infrastructure, Real Estate",
+    "target_audience": "Corporate clients, government bodies, real estate buyers",
+    "vibe": "Monumental, Trust-building, Precise, High-End Corporate (L&T / NCC / IRB style)"
+  },
+  "design_system": {
+    "archetype": "Archetype 4 (Swiss & High-Contrast) + Premium Corporate",
+    "theme_mode": "hybrid",
+    "colors": {
+      "primary": "#0A2540",
+      "primary_foreground": "#FFFFFF",
+      "accent": "#FF6B1A",
+      "accent_foreground": "#FFFFFF",
+      "background_dark": "#051322",
+      "background_light": "#F8FAFC",
+      "surface_glass_dark": "bg-[#0A2540]/60 backdrop-blur-xl border border-white/10 shadow-xl",
+      "surface_glass_light": "bg-white/70 backdrop-blur-xl border border-black/5 shadow-sm"
+    },
+    "typography": {
+      "font_family_headings": "Outfit, Cabinet Grotesk, or Clash Display",
+      "font_family_body": "Manrope or Inter",
+      "scales": {
+        "h1": "text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white",
+        "h2": "text-3xl md:text-4xl font-bold tracking-tight",
+        "h3": "text-xl md:text-2xl font-semibold",
+        "overline": "text-xs md:text-sm uppercase tracking-[0.2em] font-semibold text-[#FF6B1A]",
+        "body": "text-base text-muted-foreground leading-relaxed"
+      }
+    },
+    "spacing_and_layout": {
+      "section_padding": "py-20 md:py-32",
+      "container": "container mx-auto px-6 md:px-12",
+      "card_padding": "p-8 md:p-10",
+      "border_radius": "rounded-none md:rounded-sm",
+      "grid_patterns": {
+        "bento": "grid grid-cols-1 md:grid-cols-3 gap-6",
+        "split": "grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+      }
+    }
+  },
+  "components": {
+    "navbar": {
+      "style": "Sticky, glassmorphism (backdrop-blur-xl bg-white/80 dark:bg-[#0A2540]/80), z-50",
+      "elements": ["Logo Left", "Nav Links Center (hidden on mobile)", "CTA Right ('Get Quote')"],
+      "data_testid": "main-navbar"
+    },
+    "hero_section": {
+      "style": "Dark mode forced. Min-height 90vh.",
+      "background": "Media image with heavy gradient overlay: bg-gradient-to-r from-[#0A2540] via-[#0A2540]/80 to-transparent",
+      "content": "Overline, Huge H1 ('Building Strong Roads, Strong Futures'), Subtitle ('Expert in CC Roads, Highway Construction & Real Estate Development')",
+      "ctas": ["Primary (Orange): 'Get Quote'", "Secondary (Outline): 'View Projects'", "Tertiary (Ghost/Icon): 'Call Now'"],
+      "data_testid": "hero-section"
+    },
+    "about_section": {
+      "style": "Light theme. Split grid layout.",
+      "content": "Rich text describing Shivay Construction, Owner Er. Rakesh Choure, Chhindwara location.",
+      "visuals": "Overlapping images (civil construction + engineers) with sharp 1px borders.",
+      "data_testid": "about-section"
+    },
+    "services_section": {
+      "style": "Dark theme or Light theme with Glassmorphism cards.",
+      "layout": "Grid Bento",
+      "items": [
+        "Road & Highway Construction",
+        "Civil Construction",
+        "Real Estate Development",
+        "Machinery Rental (JCB, Mixers)",
+        "Subcontracting"
+      ],
+      "card_style": "Hover effect: -translate-y-2, subtle shadow increase. Use Lucide icons.",
+      "data_testid": "services-section"
+    },
+    "projects_section": {
+      "style": "Light theme. Grid 3 columns.",
+      "items": [
+        {"title": "Nanded Highway", "status": "Completed", "badge_color": "bg-green-500/10 text-green-600"},
+        {"title": "Goa Infrastructure", "status": "Completed", "badge_color": "bg-green-500/10 text-green-600"},
+        {"title": "Nagpur Development", "status": "Ongoing", "badge_color": "bg-[#FF6B1A]/10 text-[#FF6B1A]"}
+      ],
+      "data_testid": "projects-section"
+    },
+    "why_choose_us": {
+      "style": "Dark Theme.",
+      "layout": "6-grid layout for trust points (Quality, Timely Delivery, Machinery Fleet, Expert Team, etc.)",
+      "data_testid": "why-choose-us-section"
+    },
+    "contact_section": {
+      "style": "Light theme, split layout.",
+      "form_fields": ["Name", "Phone", "Project Type (Select)", "Message"],
+      "buttons": ["Submit Lead (Primary)", "WhatsApp (Accent/Green)"],
+      "components_to_use": "Shadcn UI Input, Select, Textarea, Button",
+      "data_testid": "contact-section"
+    },
+    "floating_actions": {
+      "style": "Fixed bottom right. WhatsApp + Call buttons. High z-index.",
+      "data_testid": "floating-actions"
+    }
+  },
+  "media_urls": {
+    "hero_background": "https://images.unsplash.com/photo-1702228194672-146175b6a243?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwzfHxoaWdod2F5JTIwY29uc3RydWN0aW9uJTIwc3Vuc2V0fGVufDB8fHx8MTc3NzY5Mjk4Nnww&ixlib=rb-4.1.0&q=85",
+    "about_image_1": "https://images.unsplash.com/photo-1761896171748-ca4e9c81b5de?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBjb21tZXJjaWFsJTIwYnVpbGRpbmclMjBjb25zdHJ1Y3Rpb258ZW58MHx8fHwxNzc3NjkyOTg2fDA&ixlib=rb-4.1.0&q=85",
+    "about_image_2": "https://images.unsplash.com/photo-1706581324170-d847716c4512?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzJ8MHwxfHNlYXJjaHwyfHxlbmdpbmVlcnMlMjBjb25zdHJ1Y3Rpb24lMjBzaXRlfGVufDB8fHx8MTc3NzY5Mjk5M3ww&ixlib=rb-4.1.0&q=85",
+    "service_machinery": "https://images.unsplash.com/photo-1759579479871-19dfbc9c39ba?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHx5ZWxsb3clMjBqY2IlMjBleGNhdmF0b3J8ZW58MHx8fHwxNzc3NjkyOTg2fDA&ixlib=rb-4.1.0&q=85",
+    "service_real_estate": "https://images.pexels.com/photos/9514329/pexels-photo-9514329.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "project_completed_nanded": "https://images.unsplash.com/photo-1706633783585-c4d97777c7a8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwxfHxjb21wbGV0ZWQlMjBoaWdod2F5JTIwZHJvbmUlMjB2aWV3fGVufDB8fHx8MTc3NzY5Mjk5M3ww&ixlib=rb-4.1.0&q=85",
+    "project_completed_goa": "https://images.unsplash.com/photo-1633286715930-804b9dddf462?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHw0fHxjb21wbGV0ZWQlMjBoaWdod2F5JTIwZHJvbmUlMjB2aWV3fGVufDB8fHx8MTc3NzY5Mjk5M3ww&ixlib=rb-4.1.0&q=85",
+    "project_ongoing_nagpur": "https://images.unsplash.com/photo-1650853073394-ef2de3c14ee1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwzfHxjb21wbGV0ZWQlMjBoaWdod2F5JTIwZHJvbmUlMjB2aWV3fGVufDB8fHx8MTc3NzY5Mjk5M3ww&ixlib=rb-4.1.0&q=85"
+  },
+  "technical_instructions": {
+    "framework": "React.js + Tailwind CSS",
+    "icons": "lucide-react",
+    "animation": "framer-motion (use for scroll reveals, staggered lists, and navbar stickiness)",
+    "testing": "All buttons, inputs, form submissions, and major navigation links MUST have data-testid matching kebab-case feature names.",
+    "shadcn_usage": "Use Shadcn components for complex interactions like Forms, Select, and Modals. Use raw Tailwind divs for creative grid layouts, hero overlays, and glassmorphism cards to avoid layout restrictions."
+  }
+}

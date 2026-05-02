@@ -55,11 +55,11 @@ export default function Services() {
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, delay: i * 0.06 }}
                 className={`group relative overflow-hidden border border-black/5 bg-white hover:border-[#FF6B1A]/50 hover:shadow-xl transition-all duration-300 ${
-                  featured ? "md:col-span-2 lg:row-span-2" : ""
+                  featured ? "md:col-span-2" : ""
                 }`}
               >
                 <div
-                  className={`relative ${featured ? "h-64 lg:h-80" : "h-44"} overflow-hidden bg-[#0A2540]`}
+                  className={`relative ${featured ? "h-56 md:h-72" : "h-44"} overflow-hidden bg-[#0A2540]`}
                 >
                   <img
                     src={s.image}
